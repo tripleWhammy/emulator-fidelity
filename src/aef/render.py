@@ -15,6 +15,8 @@ from aef.errors import AefError
 
 NOTICE_START = "<!-- notice:start -->"
 NOTICE_END = "<!-- notice:end -->"
+# What a page says when no notice file is named.
+TESTS_NOTICE = "The tests were written by AWS, alongside AWS's own emulator, AWS Emulator."
 NOT_SCORED = "not scored"
 NOT_SCORED_REASON = "not scored: harness could not run enough tests"
 NOT_DECLARED = "-"

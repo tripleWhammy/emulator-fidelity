@@ -21,7 +21,7 @@ from aef.tlsfront import FrontFactory
 DEFAULT_TARGETS_FILE = Path("targets.yaml")
 DEFAULT_SUITE_DIR = Path.home() / ".cache" / "aef" / "suite"
 DEFAULT_OUT = Path("results")
-DEFAULT_NOTICE = Path("docs") / "neutrality.md"
+DEFAULT_NOTICE: Path | None = None
 
 
 @dataclass
@@ -121,14 +121,14 @@ def cmd_summarize(args: argparse.Namespace, deps: Deps) -> int:
 
 
 def cmd_matrix(args: argparse.Namespace, deps: Deps) -> int:
-    from aef.render import detail, matrix, over_limit, read_notice, write_pages
+    from aef.render import TESTS_NOTICE, detail, matrix, over_limit, read_notice, write_pages
     from aef.results import load_all
 
     docs = load_all(args.dir)
     page = matrix(
         docs,
         args.format,
-        notice=read_notice(args.notice),
+        notice=TESTS_NOTICE if args.notice is None else read_notice(args.notice),
         max_harness_share=args.max_harness_share,
     )
     if args.out is None:

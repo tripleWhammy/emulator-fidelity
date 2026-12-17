@@ -1,4 +1,4 @@
-"""B13: README quick start, method and neutrality docs, changelog."""
+"""B13: README quick start, method doc, changelog."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from aef.classify import CLASSES
 from aef.suite import PINNED_COMMIT
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ("docs/method.md", "docs/neutrality.md")
+DOCS = ("docs/method.md",)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}")
 FENCE = re.compile(r"```(?:sh|bash|console|shell)\n(.*?)```", re.DOTALL)
@@ -52,7 +52,7 @@ def test_o11_b13_readme_says_what_the_tool_does_and_does_not_do() -> None:
     lowered = text.lower()
     assert "never calls aws" in lowered
     assert "docker" in lowered and "uv" in lowered
-    for target in ("docs/method.md", "docs/neutrality.md", "docs/runner-contract.md"):
+    for target in ("docs/method.md", "docs/runner-contract.md"):
         assert f"]({target})" in text, target
     for target in LINK.findall(text):
         if "://" in target:
@@ -78,20 +78,6 @@ def test_o11_b13_method_states_the_limits_and_the_fresh_modes() -> None:
     for mode in ("per-test", "per-service"):
         assert f"`{mode}`" in text, mode
     assert "digest" in text.lower() and "calibrat" in text.lower()
-
-
-def test_o11_b13_neutrality_holds_a_notice_the_matrix_can_use() -> None:
-    notice = render.extract_notice(read("docs/neutrality.md"))
-    lowered = notice.lower()
-    assert "aws" in lowered
-    for part in ("written by", "run by", "contribut", "report"):
-        assert part in lowered, part
-
-
-def test_o11_b13_neutrality_says_counts_only() -> None:
-    lowered = read("docs/neutrality.md").lower()
-    assert "no rank" in lowered or "no ranking" in lowered
-    assert "alphabetical" in lowered
 
 
 def test_o11_b13_changelog_has_the_release_entry() -> None:

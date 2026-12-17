@@ -1,4 +1,4 @@
-"""B02: docs/runner-contract.md and docs/prior-art.md."""
+"""B02: docs/runner-contract.md."""
 
 from __future__ import annotations
 
@@ -14,17 +14,13 @@ from aef.suite import PINNED_COMMIT
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = Path(__file__).parent / "fixtures"
-DOCS = ("docs/runner-contract.md", "docs/prior-art.md")
+DOCS = ("docs/runner-contract.md",)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}")
 
 
 def contract() -> str:
     return (ROOT / "docs" / "runner-contract.md").read_text()
-
-
-def prior_art() -> str:
-    return (ROOT / "docs" / "prior-art.md").read_text()
 
 
 def lines_with(text: str, needle: str) -> list[str]:
@@ -109,15 +105,6 @@ def test_o11_b02_contract_states_the_file_trust_rules() -> None:
     text = contract().lower()
     for phrase in ("owned by the current user", "group or other", "symbolic link", "loopback"):
         assert phrase in text, phrase
-
-
-def test_o11_b02_prior_art_lists_the_known_projects_with_sources() -> None:
-    text = prior_art()
-    rows = [line for line in text.splitlines() if line.lstrip().startswith("|")]
-    assert len(rows) >= 5
-    for name in ("aws-emulator-evaluation-suite", "Parity Suite", "LocalStack"):
-        assert any(name in line for line in rows), name
-    assert "https://github.com/aws/aws-emulator-evaluation-suite" in text
 
 
 @pytest.mark.parametrize("doc", DOCS)

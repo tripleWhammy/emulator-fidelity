@@ -466,6 +466,15 @@ def test_o11_b12_summarize_command_prints_the_table(out_dir: Path) -> None:
     assert code == 0 and json.loads(out)["targets"][0]["name"] == "elasticmq"
 
 
+def test_o11_b12_matrix_command_needs_no_notice_file(
+    out_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    code, out, _ = run_cli("matrix", str(out_dir), "--max-harness-share", "0.5")
+    assert code == 0
+    assert render.TESTS_NOTICE in out
+
+
 def test_o11_b12_matrix_command_prints_markdown_with_the_notice(
     out_dir: Path, notice_file: Path
 ) -> None:

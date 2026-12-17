@@ -8,7 +8,7 @@ emulator maintainers looking for gaps.
 This is an independent project, not affiliated with or endorsed by AWS.
 
 **Status: alpha.** Every command works and is tested, but no calibrated run has finished yet, so
-no counts are published ([results](docs/results.md)).
+no counts are published.
 
 ## What is emulator-fidelity?
 
@@ -85,8 +85,7 @@ uv run aef summarize results
 
 The suite was written by AWS alongside AWS's own emulator, so it may favour that emulator. `aef`
 shows counts only, with no ranking, checks itself against AWS's published scores
-(`aef calibrate`), and shows per-test detail so anyone can check a row. More in
-[prior art](docs/prior-art.md) and [neutrality](docs/neutrality.md).
+(`aef calibrate`), and shows per-test detail so anyone can check a row.
 
 ## Targets file
 
@@ -132,9 +131,7 @@ full steps, including how to read the version: [calibration](docs/calibration.md
 - [How a number on the page is made](docs/method.md)
 - [Targets: versions, sources and how each was chosen](docs/targets.md)
 - [Building and pinning the calibration target](docs/calibration.md)
-- [Neutrality and the page notice](docs/neutrality.md)
 - [What `aef` assumes about the runner](docs/runner-contract.md)
-- [Prior art](docs/prior-art.md)
 - [Example workflow for a manual run](examples/workflows/aef-run.yml)
 - [Contributing](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md),
   [AI policy](AI_POLICY.md), [security](SECURITY.md), [licence](LICENSE) (Apache-2.0)

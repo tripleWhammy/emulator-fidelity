@@ -2,15 +2,13 @@
 
 What is in [`targets.yaml`](../targets.yaml), why each target is there, and the public page each
 value was read from. Versions and digests were pinned on 2026-12-07 and checked again against Docker
-Hub on 2026-12-10. The page states facts about each target, not a view of it; see
-[neutrality](neutrality.md).
+Hub on 2026-12-10. The page states facts about each target, not a view of it.
 
 ## How the targets were chosen
 
 - **Comparison targets.** Floci, MiniStack and moto are free, open-source AWS emulators. Each
   serves SQS, SNS, EventBridge, Kinesis and DynamoDB Streams at one HTTP endpoint from an official
-  public Docker image, and each publishes a compatibility number measured by its own tests (see
-  [prior art](prior-art.md)). They are the emulators the project set out to compare.
+  public Docker image, and each publishes a compatibility number measured by its own tests. They are the emulators the project set out to compare.
 - **ElasticMQ** implements SQS only. It was in the first targets file and is scored for SQS alone.
 - **Calibration target.** AWS Emulator is not a comparison target. It is run so that
   `aef calibrate` can check the harness against AWS's published scores

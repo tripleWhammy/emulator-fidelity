@@ -4,6 +4,10 @@ All notable changes to this project are recorded here.
 
 ## Unreleased
 
+- `aef matrix` no longer reads `docs/neutrality.md`. Without `--notice FILE`, the page says only who
+  wrote the tests.
+- Removed `docs/neutrality.md`, `docs/prior-art.md` and `docs/results.md`.
+
 ## 0.1.0
 
 First version, run against `fidelity-tests-runner` 1.0.2. The `aef` commands:
