@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use emulator-fidelity or its results, please cite it as below.
+type: software
+title: emulator-fidelity
+abstract: >-
+  aef runs AWS's published fidelity tests (the AWS emulator evaluation suite), unchanged, against
+  third-party AWS emulators pinned by image digest, classifies each result, and writes a results
+  file per emulator and a comparison matrix with pass counts per service.
+authors:
+  - name: The emulator-fidelity contributors
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/tripleWhammy/emulator-fidelity
+keywords:
+  - aws
+  - emulator
+  - fidelity
+  - conformance testing
+  - sqs
+  - sns
+  - eventbridge
+  - kinesis
+  - dynamodb streams

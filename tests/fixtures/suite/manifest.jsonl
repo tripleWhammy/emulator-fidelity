@@ -1,0 +1,10 @@
+{"key": "sqs/send-receive-basic", "kind": "wire", "service": "sqs", "operations": ["sqs:CreateQueue", "sqs:SendMessage", "sqs:ReceiveMessage"], "labels": ["standard"], "path": "tests/wire/sqs/send-receive-basic.json"}
+{"key": "sqs/fifo-dedup-within-window", "kind": "wire", "service": "sqs", "operations": ["sqs:CreateQueue", "sqs:SendMessage"], "labels": ["fifo"], "path": "tests/wire/sqs/fifo-dedup-within-window.json"}
+{"key": "sqs/one", "kind": "wire", "service": "sqs", "operations": ["sqs:ListQueues"], "labels": [], "path": "tests/wire/sqs/one.json"}
+{"key": "sqs/lambda-event-source", "kind": "behavioral", "service": "sqs", "operations": ["sqs:CreateQueue", "lambda:CreateEventSourceMapping"], "labels": ["cross-service"], "path": "tests/behavioral/sqs/test_lambda_event_source.py"}
+{"key": "sns/publish-fanout-sqs", "kind": "behavioral", "service": "sns", "operations": ["sns:CreateTopic", "sns:Subscribe", "sqs:CreateQueue", "sns:Publish"], "labels": ["cross-service"], "path": "tests/behavioral/sns/test_publish_fanout_sqs.py"}
+{"key": "sns/topic-attributes", "kind": "wire", "service": "sns", "operations": ["sns:CreateTopic", "sns:GetTopicAttributes"], "labels": [], "path": "tests/wire/sns/topic-attributes.json"}
+{"key": "sns/lambda-subscription", "kind": "behavioral", "service": "sns", "operations": ["sns:Subscribe", "lambda:Invoke"], "labels": ["cross-service"], "path": "tests/behavioral/sns/test_lambda_subscription.py"}
+{"key": "lambda/invoke-basic", "kind": "behavioral", "service": "lambda", "operations": ["lambda:Invoke"], "labels": [], "path": "tests/behavioral/lambda/test_invoke_basic.py"}
+{"key": "kinesis/put-get-records", "kind": "wire", "service": "kinesis", "operations": ["kinesis:CreateStream", "kinesis:PutRecord", "kinesis:GetRecords"], "labels": [], "path": "tests/wire/kinesis/put-get-records.json"}
+{"key": "events/put-rule-target-sqs", "kind": "behavioral", "service": "events", "operations": ["events:PutRule", "events:PutTargets", "sqs:CreateQueue"], "labels": ["cross-service"], "path": "tests/behavioral/events/test_put_rule_target_sqs.py"}

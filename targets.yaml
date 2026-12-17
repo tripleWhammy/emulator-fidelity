@@ -1,0 +1,51 @@
+# Images pinned 2026-12-07 and checked against Docker Hub on 2026-12-10; where each version and
+# digest comes from is in docs/targets.md. aws-emulator, the calibration target, is built from
+# examples/aws-emulator and pushed to a registry on the machine that runs it, so its digest differs
+# on every build: it stays TODO (operator) until the operator pins it (docs/calibration.md), and
+# until then aef run and aef calibrate refuse it.
+version: 1
+targets:
+  - name: aws-emulator
+    image: 127.0.0.1:5055/aef-aws-emulator
+    digest: TODO (operator)
+    port: 9298
+    health: {path: /__admin/health, status: 200}
+    services: [sqs, sns, events, kinesis, dynamodbstreams]
+    tls: front
+    licence: CC0-1.0
+  - name: elasticmq
+    image: softwaremill/elasticmq-native
+    digest: sha256:e4580ab9ad1bd5cd37b4ba04911bc5ccc8cd2d9ab4de56ece65acee71c24e05c
+    port: 9324
+    health: {path: /health, status: 200}
+    services: [sqs]
+    tls: front
+    licence: Apache-2.0
+    version: "1.7.1"
+  - name: floci
+    image: floci/floci
+    digest: sha256:8e4febf54c41f18b68d7970e81143fea68ed5f50c54688fae0f23a122587a7b5
+    port: 4566
+    health: {path: /_floci/health, status: 200}
+    services: [sqs, sns, events, kinesis, dynamodbstreams]
+    tls: front
+    licence: MIT
+    version: "2.6.0"
+  - name: ministack
+    image: ministackorg/ministack
+    digest: sha256:29ec27bc2b9d0f0ea42e39b074a98305659ba17d2af3891f0415f0768ceee861
+    port: 4566
+    health: {path: /_ministack/health, status: 200}
+    services: [sqs, sns, events, kinesis, dynamodbstreams]
+    tls: front
+    licence: MIT
+    version: "1.5.47"
+  - name: moto
+    image: motoserver/moto
+    digest: sha256:9d6a02f85c40484818cece7a5f54cb27ca4a5eabcfe395c8da1462dcd4997219
+    port: 5000
+    health: {path: /moto-api/, status: 200}
+    services: [sqs, sns, events, kinesis, dynamodbstreams]
+    tls: front
+    licence: Apache-2.0
+    version: "5.2.7"

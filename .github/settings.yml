@@ -1,0 +1,20 @@
+# The repository's About box. The owner pastes these into GitHub by hand; nothing applies them.
+repository:
+  description: Runs AWS's published fidelity tests, unchanged, against AWS emulators such as Floci, MiniStack and moto, and reports pass counts per service.
+  homepage: https://github.com/tripleWhammy/emulator-fidelity
+  topics:
+    - aws
+    - aws-emulator
+    - emulator
+    - fidelity
+    - conformance-testing
+    - compatibility-testing
+    - sqs
+    - sns
+    - eventbridge
+    - kinesis
+    - dynamodb-streams
+    - floci
+    - ministack
+    - moto
+    - python

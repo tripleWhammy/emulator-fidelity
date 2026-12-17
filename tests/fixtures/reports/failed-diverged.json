@@ -1,0 +1,46 @@
+{
+  "schema": "fidelity-tests-runner/report/v1",
+  "kind": "wire",
+  "file": "sqs-fifo-dedup.json",
+  "fixture": {
+    "fixture_id": "sqs-fifo-dedup",
+    "service": "sqs",
+    "verdict": "failed",
+    "kind": "failed",
+    "detail": "step 4 task/sqs.SendMessage: status 200, expected 400 (3/4 steps passed)",
+    "steps": [
+      {
+        "index": 1,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "CreateQueue",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "SendMessage",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "index": 3,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "SendMessage",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "index": 4,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "SendMessage",
+        "status": 200,
+        "passed": false
+      }
+    ]
+  }
+}

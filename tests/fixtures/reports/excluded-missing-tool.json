@@ -1,0 +1,15 @@
+{
+  "schema": "fidelity-tests-runner/report/v1",
+  "kind": "behavioral",
+  "file": "check_publish_fanout_sqs.py",
+  "check": {
+    "check_id": "sns.publish-fanout-sqs",
+    "service": "sns",
+    "verdict": "error",
+    "kind": "tool_missing",
+    "detail": "RequiredToolMissing: aws",
+    "tool_missing": [
+      "aws"
+    ]
+  }
+}

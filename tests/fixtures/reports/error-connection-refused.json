@@ -1,0 +1,23 @@
+{
+  "schema": "fidelity-tests-runner/report/v1",
+  "kind": "wire",
+  "file": "sqs-one.json",
+  "fixture": {
+    "fixture_id": "sqs-one",
+    "service": "sqs",
+    "verdict": "failed",
+    "kind": "failed",
+    "detail": "step 1 setup/sqs.ListQueues: ConnectionClosedError: Connection was closed (0/1 steps passed)",
+    "steps": [
+      {
+        "index": 1,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "ListQueues",
+        "status": null,
+        "passed": false,
+        "transport_error": "ConnectionClosedError: Connection was closed"
+      }
+    ]
+  }
+}

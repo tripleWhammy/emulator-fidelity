@@ -1,0 +1,41 @@
+[project]
+name = "emulator-fidelity"
+version = "0.1.0"
+description = "Runs AWS's published fidelity tests, unchanged, against third-party AWS emulators and reports pass counts per service."
+keywords = ["aws", "emulator", "fidelity", "conformance-testing", "sqs", "sns", "eventbridge", "kinesis", "dynamodb-streams"]
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0", "jsonschema>=4.21", "cryptography>=43"]
+
+[project.urls]
+Homepage = "https://github.com/tripleWhammy/emulator-fidelity"
+Source = "https://github.com/tripleWhammy/emulator-fidelity"
+
+[project.scripts]
+aef = "aef.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "pyright>=1.1.380", "types-PyYAML>=6.0", "types-jsonschema>=4.21"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aef"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+strict = ["src/aef"]

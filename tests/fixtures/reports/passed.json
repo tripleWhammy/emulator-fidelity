@@ -1,0 +1,38 @@
+{
+  "schema": "fidelity-tests-runner/report/v1",
+  "kind": "wire",
+  "file": "sqs-send-receive-basic.json",
+  "fixture": {
+    "fixture_id": "sqs-send-receive-basic",
+    "service": "sqs",
+    "verdict": "passed",
+    "kind": "passed",
+    "detail": null,
+    "steps": [
+      {
+        "index": 1,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "CreateQueue",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "SendMessage",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "index": 3,
+        "phase": "task",
+        "service": "sqs",
+        "operation": "ReceiveMessage",
+        "status": 200,
+        "passed": true
+      }
+    ]
+  }
+}

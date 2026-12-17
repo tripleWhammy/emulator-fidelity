@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emulator-fidelity results, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "suite",
+    "tool",
+    "run_at",
+    "target",
+    "services",
+    "fresh",
+    "summary",
+    "results",
+    "results_digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "emulator-fidelity/results/v1"
+    },
+    "suite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "commit",
+        "licence"
+      ],
+      "properties": {
+        "name": {
+          "const": "aws-emulator-evaluation-suite"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$(?!\\n)"
+        },
+        "licence": {
+          "const": "CC0-1.0"
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "aef"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "run_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$(?!\\n)"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "image",
+        "digest",
+        "version",
+        "tls"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,31}$(?!\\n)"
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$(?!\\n)"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tls": {
+          "enum": [
+            "front",
+            "native"
+          ]
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/service"
+      }
+    },
+    "fresh": {
+      "enum": [
+        "per-test",
+        "per-service"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "failed",
+        "error",
+        "harness",
+        "excluded",
+        "pass_rate",
+        "harness_share",
+        "by_service"
+      ],
+      "properties": {
+        "passed": {
+          "$ref": "#/$defs/count"
+        },
+        "failed": {
+          "$ref": "#/$defs/count"
+        },
+        "error": {
+          "$ref": "#/$defs/count"
+        },
+        "harness": {
+          "$ref": "#/$defs/count"
+        },
+        "excluded": {
+          "$ref": "#/$defs/count"
+        },
+        "pass_rate": {
+          "$ref": "#/$defs/share"
+        },
+        "harness_share": {
+          "$ref": "#/$defs/share"
+        },
+        "by_service": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/service"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "passed",
+              "failed",
+              "error",
+              "harness",
+              "excluded"
+            ],
+            "properties": {
+              "passed": {
+                "$ref": "#/$defs/count"
+              },
+              "failed": {
+                "$ref": "#/$defs/count"
+              },
+              "error": {
+                "$ref": "#/$defs/count"
+              },
+              "harness": {
+                "$ref": "#/$defs/count"
+              },
+              "excluded": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "row",
+          "kind",
+          "service",
+          "class",
+          "reason",
+          "detail",
+          "duration_ms",
+          "operation",
+          "path"
+        ],
+        "properties": {
+          "row": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*$(?!\\n)"
+          },
+          "kind": {
+            "enum": [
+              "behavioral",
+              "wire"
+            ]
+          },
+          "service": {
+            "$ref": "#/$defs/service"
+          },
+          "class": {
+            "enum": [
+              "passed",
+              "failed",
+              "error",
+              "harness",
+              "excluded"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "",
+              "step_diverged",
+              "unimplemented",
+              "assertion_failed",
+              "runner_error",
+              "runner_timeout",
+              "teardown_failed",
+              "target_not_healthy",
+              "target_not_started",
+              "target_not_up",
+              "connection_failed",
+              "tls_failed",
+              "credentials_rejected",
+              "no_answer",
+              "invalid_input",
+              "report_unreadable",
+              "report_mismatch",
+              "runner_crashed",
+              "out_of_scope_service",
+              "runner_excluded"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$(?!\\n)"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "operation": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[^\\r\\n]*$(?!\\n)"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$(?!\\n)"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "passed"
+                }
+              },
+              "required": [
+                "class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "enum": [
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "failed"
+                }
+              },
+              "required": [
+                "class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "enum": [
+                    "step_diverged",
+                    "unimplemented",
+                    "assertion_failed"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "error"
+                }
+              },
+              "required": [
+                "class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "enum": [
+                    "runner_error",
+                    "runner_timeout",
+                    "teardown_failed"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "harness"
+                }
+              },
+              "required": [
+                "class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "enum": [
+                    "target_not_healthy",
+                    "target_not_started",
+                    "target_not_up",
+                    "connection_failed",
+                    "tls_failed",
+                    "credentials_rejected",
+                    "no_answer",
+                    "invalid_input",
+                    "report_unreadable",
+                    "report_mismatch",
+                    "runner_crashed"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "class": {
+                  "const": "excluded"
+                }
+              },
+              "required": [
+                "class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "enum": [
+                    "out_of_scope_service",
+                    "runner_excluded"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "results_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$(?!\\n)"
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "service": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,31}$(?!\\n)"
+    }
+  }
+}

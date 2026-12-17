@@ -1,0 +1,30 @@
+{
+  "schema": "fidelity-tests-runner/report/v1",
+  "kind": "wire",
+  "file": "sns-topic-attributes.json",
+  "fixture": {
+    "fixture_id": "sns-topic-attributes",
+    "service": "sns",
+    "verdict": "failed",
+    "kind": "not_implemented",
+    "detail": "step 2 task/sns.GetTopicAttributes: status 400, expected 200 (1/2 steps passed)",
+    "steps": [
+      {
+        "index": 1,
+        "phase": "task",
+        "service": "sns",
+        "operation": "CreateTopic",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "phase": "task",
+        "service": "sns",
+        "operation": "GetTopicAttributes",
+        "status": 400,
+        "passed": false
+      }
+    ]
+  }
+}
